@@ -125,8 +125,8 @@ GROUP_visibility와_groupId로_생성하면_매핑_테이블에_저장된다
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@AutoConfigureTestRestTemplate
-@Import(IntegrationTestConfig.class)
+@AutoConfigureRestTestClient
+@Import({ApiTestClient.class, IntegrationTestConfig.class})
 public @interface CoreApiTest { }
 
 // 공통 대역 등록
@@ -139,6 +139,7 @@ class IntegrationTestConfig {
 }
 ```
 
+`ApiTestClient` 는 Boot 가 랜덤 포트에 연결한 `RestTestClient` 를 주입받습니다. 테스트는 `exchange(…)` 가 돌려준 `ResponseEntity` 로 오류 응답의 상태와 본문까지 검사합니다.
 API 테스트마다 fixture 와 Fake 구성을 되풀이하지 않고 같은 테스트 컨텍스트를 재사용합니다.
 설정 클래스를 불필요하게 나누지 않으면 Spring 의 컨텍스트 캐시도 쓰기 쉽습니다.
 
@@ -176,7 +177,7 @@ class RealMcpToolExecutor { ... }
 fakeMcpToolExecutor.failNextListTools();
 
 // Act: 실제 API 로 요청한다
-var response = client.exchange(fixture.basePath(), HttpMethod.POST,
+var response = apiTestClient.exchange(fixture.basePath(), HttpMethod.POST,
         new HttpEntity<>(request, fixture.authHeaders(accessToken)), MAP_TYPE);
 
 // Assert: 애플리케이션의 오류 변환 결과를 확인한다
