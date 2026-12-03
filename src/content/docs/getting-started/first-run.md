@@ -5,7 +5,7 @@ description: 필요한 도구를 갖추고 인프라 · 개발 서버 · 테스�
 # 처음 실행하기
 
 서버 넷(notes · tags · activity · templates)과 web 앱으로 시작합니다. 메모를 저장할 때 notes 가 tags 에 태그를 묻고 activity 에 기록을 남기고,
-web 은 notes 와 templates 를 부르므로 서버 넷이 함께 뜹니다. 필요한 도구는 Node 24 · pnpm 12 · Docker · Java 25(activity) · uv(tags) · Go 1.25(templates)이고, desktop 은 Rust 가 더 필요합니다.
+web 은 notes 와 templates 를 부르므로 서버 넷이 함께 뜹니다. 필요한 도구는 Node 26 · pnpm 12 · Docker · Java 25(activity) · uv 0.13(tags) · Go 1.27(templates)이고, desktop 은 Rust 가 더 필요합니다.
 버전을 고정한 파일은 [레퍼런스 · 개발 → 명령](/reference/development/#명령)에 있습니다.
 
 도구를 설치하기 전에 화면부터 보고 싶다면 Docker 만으로 둘러볼 수 있습니다.
